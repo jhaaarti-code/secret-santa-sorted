@@ -8,7 +8,7 @@ Description: >
 
 Globals:
   Function:
-    Runtime: nodejs20.x
+    Runtime: nodejs24.x
     Timeout: 15
     MemorySize: 256
     Environment:
@@ -145,13 +145,13 @@ Resources:
       Events:
         RunDraw:
           Type: HttpApi
-          Properties: { ApiId: !Ref HttpApi, Path: /events/{eventId}/draw, Method: POST }
+          Properties: { ApiId: !Ref HttpApi, Path: '/events/{eventId}/draw', Method: POST }
         MyMatch:
           Type: HttpApi
-          Properties: { ApiId: !Ref HttpApi, Path: /events/{eventId}/my-match, Method: GET }
+          Properties: { ApiId: !Ref HttpApi, Path: '/events/{eventId}/my-match', Method: GET }
         DropoutRepair:
           Type: HttpApi
-          Properties: { ApiId: !Ref HttpApi, Path: /events/{eventId}/dropout, Method: POST }
+          Properties: { ApiId: !Ref HttpApi, Path: '/events/{eventId}/dropout', Method: POST }
 
   AiConciergeFunction:
     Type: AWS::Serverless::Function
@@ -179,10 +179,10 @@ Resources:
       Events:
         SendMsg:
           Type: HttpApi
-          Properties: { ApiId: !Ref HttpApi, Path: /events/{eventId}/elf-relay, Method: POST }
+          Properties: { ApiId: !Ref HttpApi, Path: '/events/{eventId}/elf-relay', Method: POST }
         GetMsgs:
           Type: HttpApi
-          Properties: { ApiId: !Ref HttpApi, Path: /events/{eventId}/elf-relay, Method: GET }
+          Properties: { ApiId: !Ref HttpApi, Path: '/events/{eventId}/elf-relay', Method: GET }
 
   LinkPreviewFunction:
     Type: AWS::Serverless::Function

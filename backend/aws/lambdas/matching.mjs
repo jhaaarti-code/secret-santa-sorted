@@ -85,8 +85,8 @@ export async function handler(event) {
     const activeIds = (partsRes.Items || []).filter((p) => !p.dropped).map((p) => p.userId);
     if (activeIds.length < 3) return json(400, { error: 'At least 3 active participants required.' });
 
-    // Import shared pure solver in deployment bundle (src/lib/matching.js)
-    const { solveMatching } = await import('../../../../src/lib/matching.js');
+    // Import local solver bundled inside lambdas/ for SAM deployment
+    const { solveMatching } = await import('./matchingEngine.mjs');
     const solved = solveMatching({
       participantIds: activeIds,
       exclusions: evtRes.Item.exclusions || [],
